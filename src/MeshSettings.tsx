@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Arco } from '@dsh-plugin/dsh-loader/client'
+import { Arco } from '@dsh-plugin/dsh-ui-components'
 import { Field, MeshServerSettings, validServer, type ServerDraft } from './MeshServerSettings.js'
 import { changeMesh, issueTurnCredentials, loadMesh, type MeshCommand, type MeshView, type TurnCredentials } from './mesh-admin.js'
 import { meshCopy } from './mesh-copy.js'
@@ -50,7 +50,7 @@ export function MeshSettings({language}: {language: string}) {
   const [serverDraft, setServerDraft] = useState<ServerDraft>()
   const [credentials, setCredentials] = useState<TurnCredentials>()
   const [confirmForget, setConfirmForget] = useState<string>()
-  const activeAction = useRef<AbortController>()
+  const activeAction = useRef<AbortController | undefined>(undefined)
   const requestRevision = useRef(0)
   const waiting = view?.pairing.status === 'waiting'
 

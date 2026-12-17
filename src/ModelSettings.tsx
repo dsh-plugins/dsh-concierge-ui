@@ -1,7 +1,6 @@
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
 import type { ConfigForm } from '@deepseek-ai/dsh-client-ui-settings/client'
-import { Scrollbar } from '@dsh-plugin/dsh-loader/client'
-import { PanelShell } from '@dsh-plugin/dsh-ui-components'
+import { PanelShell, Scrollbar } from '@dsh-plugin/dsh-ui-components'
 import { modelSettingsCopy } from './model-settings-copy.js'
 import { modelSettingsStyle } from './model-settings-style.js'
 import { ui } from './im-style.js'
@@ -27,8 +26,8 @@ type Directory = {
 }
 /** 通过 DSH 原生会话服务读取当前宿主的模型目录。 */
 export interface ModelDirectoryRemote {
-  session: {
-    modelCatalog(): Promise<{ok: true; value: {groups: readonly Provider[]; failures: readonly unknown[]}} | {ok: false}>
+  models: {
+    catalog(): Promise<{ok: true; value: {groups: readonly Provider[]; failures: readonly unknown[]}} | {ok: false}>
   }
   $on(event: 'llm/adapters-updated' | 'settings/document-updated', listener: (namespace?: string) => void): () => void
 }
@@ -122,7 +121,7 @@ export function ModelSettings({ form, remote, language }: {
     async function load() {
       const request = ++generation
       setDirectory(current => ({...current, status: 'loading'}))
-      const reply = await remote.session.modelCatalog().catch(() => undefined)
+      const reply = await remote.models.catalog().catch(() => undefined)
       if (closed || request !== generation) {
         return
       }

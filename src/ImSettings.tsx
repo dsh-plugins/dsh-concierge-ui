@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { DshMenu, Icon } from '@dsh-plugin/dsh-loader/client'
+import { Menu as DshMenu } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Icon } from '@dsh-plugin/dsh-ui-components'
 import { admin, AdminError, editedFields, fields, publicFields, savedSecrets, type Channel, type ChannelView, type FeishuMode } from './im-admin.js'
 import type { ImCopy } from './im-copy.js'
 import { FeishuBinding } from './FeishuBinding.js'
@@ -271,7 +272,7 @@ export function ImSettings({ copy }: {copy: ImCopy}) {
   return <section style={{ ...ui.stack, maxWidth: 620, padding: '8px 0 20px' }}>
     <h2 style={{ margin: 0 }}>{copy.title}</h2>
     {!!available.length && <div>
-      <DshMenu portal maxRows={7} open={addMenu !== undefined && !view} side={addMenu}
+      <DshMenu portal maxVisibleRows={7} open={addMenu !== undefined && !view} side={addMenu}
         items={available.map(({ channel }) => ({id: channel, label: copy.names[channel]}))}
         onClose={() => setAddMenu(undefined)} onSelect={id => {
           setAddMenu(undefined)

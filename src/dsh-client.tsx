@@ -3,6 +3,7 @@ import type { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
 import type { SlotCore } from '@deepseek-ai/dsh-client-ui-slots'
 import type { SidebarFooterActionOwnerProps } from '@deepseek-ai/dsh-client-ui-sidebar/client'
 import type { ConfigForms, SettingsSectionIconOwnerProps } from '@deepseek-ai/dsh-client-ui-settings/client'
+import { DshProvider } from '@dsh-plugin/dsh-ui-components'
 import { settingsCopy } from './settings-copy.js'
 import { ImSettings } from './ImSettings.js'
 import { imCopy } from './im-copy.js'
@@ -27,7 +28,7 @@ function SettingsIcon({ size, section }: { size: number; section: 'config' | 'im
   </svg>
 }
 
-export const inject = ['slots', 'locale', 'configForms', 'remote', 'remote.session', 'dshLoaderUi']
+export const inject = ['slots', 'locale', 'configForms', 'remote', 'remote.models']
 interface BrowserContext {
   locale: Pick<LocaleRuntime, 'subscribe' | 'getSnapshot'>
   configForms: Pick<ConfigForms, 'get'>
@@ -44,18 +45,18 @@ export function apply(ctx: BrowserContext) {
   function PrismSettings() {
     const language = useLanguage()
     const copy = settingsCopy(language)
-    return <section style={{ display: 'grid', gap: 14, maxWidth: 620, padding: '8px 0 20px' }}>
+    return <DshProvider><section style={{ display: 'grid', gap: 14, maxWidth: 620, padding: '8px 0 20px' }}>
       <h2 style={{ margin: 0 }}>{copy.title}</h2>
       <p style={{ margin: 0 }}>{copy.workspaceHelp}</p>
       <p style={{ margin: 0 }}>{copy.modelHelp}</p>
       <ModelSettings form={modelForm} remote={ctx.remote} language={language} />
-    </section>
+    </section></DshProvider>
   }
   function PrismIm() {
-    return <ImSettings copy={imCopy(useLanguage())} />
+    return <DshProvider><ImSettings copy={imCopy(useLanguage())} /></DshProvider>
   }
   function PrismMesh() {
-    return <MeshSettings language={useLanguage()} />
+    return <DshProvider><MeshSettings language={useLanguage()} /></DshProvider>
   }
   function PrismButton({ wide }: SidebarFooterActionOwnerProps) {
     const copy = settingsCopy(useLanguage())

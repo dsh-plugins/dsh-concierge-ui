@@ -17,8 +17,8 @@ export function ImApprovals({ copy }: {copy: ImCopy}) {
   const [actionError, setActionError] = useState('')
   const [version, setVersion] = useState(0)
   const [busy, setBusy] = useState(false)
-  const poll = useRef<AbortController>()
-  const action = useRef<AbortController>()
+  const poll = useRef<AbortController | undefined>(undefined)
+  const action = useRef<AbortController | undefined>(undefined)
 
   useEffect(() => () => action.current?.abort(), [])
   useEffect(() => {

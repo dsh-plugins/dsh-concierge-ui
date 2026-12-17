@@ -42,7 +42,7 @@ export function ImQr({ channel, copy, registered, onRegistered, disabled }: {
   const [startFailed, setStartFailed] = useState(false)
   const [pin, setPin] = useState('')
   const [refresh, setRefresh] = useState(0)
-  const latest = useRef<LoginView>()
+  const latest = useRef<LoginView | undefined>(undefined)
   const generation = useRef(0)
   const updating = useRef(false)
   const registeredCallback = useRef(onRegistered)

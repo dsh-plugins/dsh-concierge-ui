@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Arco } from '@dsh-plugin/dsh-loader/client'
+import { Arco } from '@dsh-plugin/dsh-ui-components'
 import { ui } from './im-style.js'
 import type { MeshServerConfig, TurnCredentials } from './mesh-admin.js'
 import type { meshCopy } from './mesh-copy.js'

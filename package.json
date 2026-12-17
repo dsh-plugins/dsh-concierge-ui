@@ -1,7 +1,7 @@
 {
   "name": "@dsh-prism/dsh-concierge-ui",
   "description": "Configure Prism in the DSH web app, chat across projects and inspect delegated tasks.",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
@@ -28,17 +28,17 @@
     "cordis.patch.yml"
   ],
   "engines": {
-    "node": ">=24.9.0",
-    "dsh": "0.2.3-alpha.2"
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": "^0.3.0-rc.3"
   },
   "publishConfig": {
     "access": "public"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "4.2.0-alpha.1",
-    "@deepseek-ai/dsh-host-webserver": "0.2.3-alpha.2",
-    "@dsh-prism/dsh-orchestrator": "^0.2.0",
-    "@deepseek-ai/dsh-settings": "0.2.3-alpha.2"
+    "@deepseek-ai/cordis": "^4.2.1",
+    "@deepseek-ai/dsh-host-webserver": "^0.3.0-rc.3",
+    "@dsh-prism/dsh-orchestrator": "^0.4.0",
+    "@deepseek-ai/dsh-settings": "^0.3.0-rc.3"
   },
   "scripts": {
     "build": "tsc -b tsconfig.release.json && npm run bundle",
@@ -47,11 +47,10 @@
   },
   "dependencies": {
     "@arco-design/web-react": "2.66.18",
-    "@deepseek-ai/dsh-client-ui-theme": "0.2.3-alpha.2",
-    "@dsh-plugin/dsh-loader": "2.0.0-dev.45752173879",
-    "@dsh-plugin/dsh-ui-components": "0.1.0-dev.45544484650",
-    "react": "18.3.1",
-    "react-dom": "18.3.1",
+    "@deepseek-ai/dsh-client-ui-theme": "^0.3.0-rc.3",
+    "@dsh-plugin/dsh-ui-components": "^0.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "qrcode": "1.5.4",
     "react-markdown": "10.1.0",
     "remark-breaks": "4.0.0",
@@ -59,14 +58,15 @@
   },
   "devDependencies": {
     "@types/node": "24.10.1",
-    "@types/react": "18.3.31",
-    "@types/react-dom": "18.3.7",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
     "esbuild": "0.28.2",
     "typescript": "6.0.3",
-    "@deepseek-ai/dsh-client-ui-settings": "0.2.3-alpha.2",
-    "@deepseek-ai/dsh-client-ui-sidebar": "0.2.3-alpha.2",
-    "@deepseek-ai/dsh-client-ui-slots": "0.2.3-alpha.2",
-    "@deepseek-ai/dsh-client-locale": "0.2.3-alpha.2",
+    "@deepseek-ai/dsh-client-ui-primitives": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-client-ui-settings": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-client-ui-sidebar": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-client-ui-slots": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-client-locale": "0.3.0-rc.3",
     "@types/qrcode": "1.5.6"
   },
   "repository": {
@@ -80,13 +80,13 @@
     "client": {
       "platform": "web",
       "inject": [
-        "@dsh-plugin/dsh-loader",
         "@deepseek-ai/dsh-api-remotes",
         "@deepseek-ai/dsh-client-ui-settings",
         "@deepseek-ai/dsh-client-ui-sidebar",
-        "@deepseek-ai/dsh-client-locale"
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-primitives"
       ],
-      "external": ["@dsh-plugin/dsh-loader/client"]
+      "external": ["@deepseek-ai/dsh-client-ui-primitives"]
     }
   }
 }
